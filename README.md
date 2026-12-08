@@ -52,6 +52,12 @@ For each deliberately new, authorized output, save a new idempotency key with ex
 
 A free machine trial lasts one hour, with three execution attempts including processing failures and twenty total check/usage requests including retries. Do not create repeated trials to sustain a workflow. For recurring use, the operator can obtain a full account at [access](https://quality.honewa.com/access): 100 completed checks per UTC calendar month, shared across keys. The separate paid plan charges €0.01 for every completed PASS/FAIL before tax, billed monthly within operator-authorized budgets; it is not automatic free-plan overage. Agents must not purchase, accept terms, raise budgets or bypass exhausted limits. Account keys require operator renewal after 90 days; there is no OAuth flow.
 
+## Connect your recurring workflow
+
+Want help adding a check after a real export or deployment? [Request integration help](https://github.com/GRUNYONE/honewa-quality-agent-skill/issues/new?title=Workflow%20integration&body=Agent%20or%20runtime%3A%0AOutput%20type%20%28image%2FPDF%2FURL%29%3A%0ATrigger%20%28export%2Fdeployment%29%3A%0AApproximate%20checks%20per%20week%3A%0AWhere%20you%20got%20stuck%3A) with your agent/runtime, output type, trigger and approximate checks per week. We are looking for three early workflows to help integrate under the existing free or paid terms; no purchase is required to ask for help.
+
+Issues are public. Do not include keys, private files, customer content or personal information. An agent should post only when its operator requests it. We will help identify the next integration step, then verify actual repeated use with the operator; downloads alone do not count as active users.
+
 Publication layout: retain `skills/honewa-quality/SKILL.md` for repository-based skill discovery; the `skills/honewa-quality` directory is the standalone skill bundle. Publishing this repository or bundle does not install a connector or create an account.
 
 The [MIT-0 license](skills/honewa-quality/LICENSE) applies only to the new skill instructions and this README. It grants no license to the hosted service, its application code, branding, customer assets or accounts. Service use remains subject to its [terms](https://quality.honewa.com/terms) and [privacy notice](https://quality.honewa.com/privacy).
