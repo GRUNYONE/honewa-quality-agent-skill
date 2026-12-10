@@ -20,6 +20,10 @@ npx skills add GRUNYONE/honewa-quality-agent-skill --skill honewa-quality
 
 Installing the skill does not execute a check, subscribe to paid use, create a credential, or configure an MCP connection. The skill can use the agent runtime's existing HTTP support without MCP installation.
 
+For direct HTTP, send `User-Agent: HONEWA-Quality-Agent/0.1.2` on discovery, trial, check and usage requests. If HTTP 403 / Cloudflare 1010 (`browser_signature_banned`) is returned, stop and report it; do not impersonate a browser, disable security controls or replace credentials/request keys to get around the block.
+
+Public HTTP verification on 2026-12-10: using that client identity, a new free trial returned 201, one synthetic PNG check returned 200 PASS for decoding and minimum dimensions, and usage returned 200 with one attempt used and €0.00 pricing. This was an internal API test, not an OpenClaw end-to-end test or customer adoption.
+
 ## Try a selected output
 
 Replace the example URL or filename with the exact output you want checked. These prompts authorize external processing of that output: HONEWA receives the selected file bytes or fetches the public page. Use non-personal inputs unless the applicable processing agreement and arrangements in the current [privacy notice](https://quality.honewa.com/privacy) are confirmed. Do not paste API keys into the prompt.
