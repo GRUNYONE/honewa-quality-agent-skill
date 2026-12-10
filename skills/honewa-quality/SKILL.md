@@ -26,10 +26,14 @@ Use honewa-quality to check https://example.com once. I authorize HONEWA to fetc
 
 Base origin: `https://quality.honewa.com`. Use a native HTTP tool or the runtime's already-installed HTTP library; no extra package is required. Read `/agents.json` and `/ready`; stop if the trial or service is unavailable. Consult [OpenAPI](https://quality.honewa.com/openapi.json) if the contract differs.
 
+Set `User-Agent: HONEWA-Quality-Agent/0.1.2` on every HTTP request, including discovery, trial issuance, checks and usage. This identifies the integration instead of using a generic library default, as [Cloudflare recommends](https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-1xxx-errors/error-1010/); do not impersonate a browser.
+
 1. Reuse an unexpired trial already held for this work, or request one with `POST /v1/agent/trial`, `Content-Type: application/json`, body `{}`. Send no Authorization, Origin or query. Read `trial_api_key` and `expires_at`; keep the credential in private session/secret storage, never chat, logs or a repository.
 2. Select exactly one body from the examples below. For a file, read only the selected file and base64-encode its bytes. Generate `hq1_<10-digit Unix seconds>_<lowercase UUIDv4>`. Save that request key, exact parameters and an asset hash/immutable reference in the job record **before dispatch**. Retain the same credential securely for any explicit retry; if it is lost, stop rather than issue another to replay the job.
 3. Send `POST /v1/check` with the selected JSON body and headers `Content-Type: application/json`, `Authorization: Bearer <trial_api_key>`, `Idempotency-Key: <saved key>`. Authentication and idempotency are headers, not body fields. Do not follow API redirects or automatically retry.
 4. On HTTP 200, save the response and report `status`, `quality_score`, `checks_run`, and issues/fixes. A completed FAIL is a useful finding, not a transport failure. On an error, report its code and stop or follow the explicit retry rules below; do not invent findings. `GET /v1/usage` with the same Bearer credential reads the remaining allowance without a check charge.
+
+If the edge returns HTTP 403 with Cloudflare error 1010 or `browser_signature_banned`, stop and report the block. Do not mask the client as a browser, disable security controls, or issue new credentials/request keys to work around it.
 
 ## Scope and input
 
